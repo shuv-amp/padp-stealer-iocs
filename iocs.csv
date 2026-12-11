@@ -25,7 +25,7 @@ url_path,/media/cdn/v1/stream/beacon,Windows stealer tasking,,
 url_path,/media/cdn/v1/cipher/key,Windows stealer key fetch,,
 service,tmp0.cc/api/v1/upload,abused for exfil (macOS agent fallback 1),,multipart expires=1d maxDownloads=1 file=archive.zip
 service,temp.sh/upload,abused for exfil (macOS agent fallback 2),,multipart file=archive.zip
-service,filebin.net,abused for payload download to infected Macs,,download only
+service,filebin.net,named in an unused download helper (no callers in this build),,
 user_agent,com.apple.SoftwareUpdate/1.0,macOS Rust loader,,
 user_agent,"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15",macOS agent file uploads (libcurl posing as Safari),,stored XOR-encoded in the binary
 user_agent,Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36,macOS agent panel traffic (truncated),,

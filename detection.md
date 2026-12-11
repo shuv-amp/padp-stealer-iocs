@@ -30,7 +30,7 @@ Expect: 100-continue              (HTTP/1.1 only)
 
 A Safari User-Agent with a curl-style boundary, no `Accept-Language`, no `Origin`/`Referer`, and a chunked upload of `archive.zip` makes a strong combined signal.
 
-The agent can also **download** files from tmp0.cc, temp.sh and filebin.net links, so the operator can push files to infected hosts.
+The operator can also push code: the `script_url` command makes the same libcurl GET to any URL, writes the response to `/tmp/.cf-fetch-XXXXXX` and runs it with `/usr/bin/osascript`. A separate helper that routes tmp0.cc, temp.sh and filebin.net links is compiled in but has no callers in this build.
 
 ### Browser-hijack relay
 `Agent.app` connects to `185.193.126.179:8790` (LiveKit/WebRTC signalling) and drives a copy of the victim's Chromium-based browser profile over the Chrome DevTools Protocol (`--remote-debugging-port`, `Page.startScreencast`, `Input.dispatchMouseEvent`).

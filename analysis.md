@@ -91,7 +91,7 @@ Modifications to the clone:
   3. `POST https://temp.sh/upload` (multipart: `file=archive.zip`). The reply is a plain-text URL.
   - Steps 2 and 3 use libcurl with an XOR-stored User-Agent claiming Safari 17: `…AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15`.
   - The archive is a password-protected zip. Host, URL and password are reported to the panel.
-- **Ingress:** files can be fetched from tmp0.cc, temp.sh and filebin.net links.
+- **Ingress:** the `script_url` command fetches any URL with the same libcurl GET (fake Safari User-Agent, no cookies), writes it to `/tmp/.cf-fetch-XXXXXX` and runs it with `/usr/bin/osascript`. A helper that special-cases tmp0.cc, temp.sh and filebin.net links is compiled in but has no callers in this build.
 
 ### 3.4 FDA module (`Resources/.syscorecache`, built as `/tmp/fda-dylib/libfda.dylib`)
 - **ABI:** `fda_module_{abi, probe, prompt, run, tcc_snapshot, tcc_changed}`

@@ -29,7 +29,7 @@ Mapped from behaviour seen in the code and the delivery chain, using ATT&CK Ente
 | Collection | T1005 Data from Local System, T1115 Clipboard Data, T1113 Screen Capture | Files, Messages, Notes and Mail; clipboard seed matching; PowerShell screenshot on Windows |
 | Collection | T1185 Browser Session Hijacking | `Agent.app` drives a copy of the victim's logged-in browser over CDP and streams it via LiveKit |
 | Command and Control | T1071.001 Application Layer Protocol: Web Protocols | `/v1/agent/*` on the macOS panel; `/media/cdn/v1/*` on the Windows C2 |
-| Command and Control | T1105 Ingress Tool Transfer | Stage 2 and `browser_agent.tar.gz` from the panel; MSI payloads on Windows; file downloads from tmp0.cc, temp.sh and filebin.net links |
+| Command and Control | T1105 Ingress Tool Transfer | Stage 2 and `browser_agent.tar.gz` from the panel; MSI payloads on Windows; the `script_url` command fetches a script from any URL and runs it with osascript |
 | Command and Control | T1090 Proxy | Relay server at 185.193.126.179:8790 (called `prokladka` in the code) |
 | Exfiltration | T1041 Exfiltration Over C2 Channel | `PUT /v1/asset/<id>` to the panel |
 | Exfiltration | T1567 Exfiltration Over Web Service | Fallback uploads of `archive.zip` to tmp0.cc and temp.sh |
