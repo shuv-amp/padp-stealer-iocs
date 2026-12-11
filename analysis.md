@@ -147,7 +147,7 @@ To the best of my knowledge:
 | Part of this campaign | What others have already reported | Seen before? |
 |---|---|---|
 | A fake freelance client who sends a cloned team workspace | Fake AI-tool installers and fake meeting apps are common lures. I couldn't find a report of this one. | Not that I could find |
-| A Rust loader that decrypts its next stage with a fixed ChaCha20-Poly1305 key | Rust malware on macOS is not new. Jamf reported AmnesiaStealer (Aug 2026) and LawfulRAT (Dec 2026). Earlier Sonoma/Wavel loaders used JXA or zsh with XOR/AES. | Only new for this malware family, as far as I can tell |
+| A Rust loader that decrypts its next stage with a fixed ChaCha20-Poly1305 key | PamStealer itself started in Rust (Jamf, July 2026), then moved to Swift with a server-side decryption step in the Wavel build (Jamf, September 2026). Other Rust macOS malware also exists: AmnesiaStealer and LawfulRAT. | Rust is not new to this family. A Rust stage with a static key, after the server-side Wavel design, is a change I couldn't find reported. |
 | Stealing credentials from AI assistants, code editors and cloud tools | Many 2026 stealers do this, for example MacSync, Djinn and GhostClaw. The Sonoma and PamStealer reports don't mention it. | Only new for this malware family, as far as I can tell |
 | Reading screenshots with OCR to find seed phrases | This has been seen on phones: SparkCat (Kaspersky, 2025) and SparkKitty (Check Point, 2026). | Not on macOS, as far as I could find |
 | Taking live control of a copied browser profile through Chrome DevTools | Jamf reported the same idea in AmnesiaStealer and LawfulRAT. Both stream over WebSockets and share nothing else with these samples. | The idea is known. I couldn't find it streamed over LiveKit (WebRTC) before. |
@@ -155,6 +155,8 @@ To the best of my knowledge:
 | A signed `easinvoker.exe` loading a fake `samcli.dll` | DBatLoader abuses `easinvoker.exe` with a different DLL (`netutils.dll`). HijackLibs lists `samcli.dll` as a possible target, but I couldn't find a real attack using it. | Not that I could find |
 
 Sources:
+- [Jamf: PamStealer](https://www.jamf.com/blog/pamstealer-macos-infostealer-applescript-rust/)
+- [Jamf: PamStealer adapts again (Wavel)](https://www.jamf.com/blog/pamstealer-wavel-macos-infostealer/)
 - [Jamf: AmnesiaStealer](https://www.jamf.com/blog/amnesia-stealer-macos-infostealer-clickfix/)
 - [Jamf: LawfulRAT](https://www.jamf.com/blog/lawfulrat-macos-rat/)
 - [Kaspersky: SparkCat](https://www.kaspersky.com/blog/ios-android-ocr-stealer-sparkcat/52980/)
