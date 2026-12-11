@@ -1,0 +1,53 @@
+type,value,role,first_seen_utc,notes
+domain,padp.app,"phishing site (cloned ""Pad"" AI workspace by Vendrive Inc.)",2026-09-13,registrar Global Domain Group; Cloudflare
+domain,accounts.padp.app,phishing sign-in (email/password + Google/GitHub OAuth),2026-09-13,POST /api/auth/login
+domain,web.padp.app,"post-login gate forcing the ""desktop app"" download",2026-09-13,links served by /api/download-settings
+domain,driveme2026.shop,payload host (macOS DMG and Windows zip),2026-10-11,registrar Spaceship
+domain,sharemefile.xyz,Windows stealer C2,2026-11-07,registrar Spaceship
+domain,apple02cdn.com,macOS panel and stage-2 host (Apple impersonation),2026-11-18,registrar NiceNIC; Cloudflare
+domain,404padp.apple02cdn.com,macOS panel (campaign tag 404padp),2026-11-18,
+domain,onboardwiththis.shop,download gate,2025-09-10,offline (HTTP 521) as of 2026-12-11
+ip,185.193.126.179,LiveKit/CDP browser-hijack relay (port 8790),,Njalla VPS (b9c17eb3.host.njalla.net)
+url,https://padp.app/amplix,lure link sent by the fake client,,redirects to /?invite=amplix
+url,https://padp.app/api/download-settings,serves per-OS download links,,
+url,https://driveme2026.shop/6R7pwJDkLktg/_E0ql1s_2jfw/Padp.dmg,macOS dropper,,
+url,https://driveme2026.shop/6vnkqDSWKbHt/cDRke4CCGZTC/Padp-x64-3.1.4.zip,Windows dropper,,
+url,https://404padp.apple02cdn.com/2303037cfa7a07c3/p-07113ae6cdae.bin,encrypted stage 2 (MacClient stealer),,ChaCha20-Poly1305
+url,https://404padp.apple02cdn.com/2303037cfa7a07c3/a-0137723362.bin,encrypted stage 2 (persistent agent),,ChaCha20-Poly1305
+url,https://404padp.apple02cdn.com/2303037cfa7a07c3/browser_agent.tar.gz,browser-hijack relay (Agent.app),,
+url,https://onboardwiththis.shop/api/gates/7rQGb1XKRv9s0QqYr7cn9cwseRlv99ziePZ4FZnZ_cM/direct,download gate,,offline
+url,https://onboardwiththis.shop/api/gates/v68UJ-FO1YWrNYxWAcJyF9_Wf5Y9JVmbzdFrySSgMtQ/direct,download gate,,offline
+url_path,/v1/agent/ping,macOS panel beacon,,also /v1/agent/clip /log /fda-status /regrab-status /ext-deploy-status
+url_path,/v1/asset/<id>/init,macOS exfil (POST) to panel,,header X-Upload-Token
+url_path,/v1/asset/<id>,macOS exfil (PUT) to panel,,headers X-Upload-Token X-File-Size
+url_path,/media/cdn/v1/pulse,Windows stealer report endpoint (sharemefile.xyz),,also /pulse/open /pulse/edit /pulse/photo
+url_path,/media/cdn/v1/stream/beacon,Windows stealer tasking,,
+url_path,/media/cdn/v1/cipher/key,Windows stealer key fetch,,
+service,tmp0.cc/api/v1/upload,abused for exfil (macOS agent fallback 1),,multipart expires=1d maxDownloads=1 file=archive.zip
+service,temp.sh/upload,abused for exfil (macOS agent fallback 2),,multipart file=archive.zip
+service,filebin.net,abused for payload download to infected Macs,,download only
+user_agent,com.apple.SoftwareUpdate/1.0,macOS Rust loader,,
+user_agent,"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15",macOS agent file uploads (libcurl posing as Safari),,stored XOR-encoded in the binary
+user_agent,Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36,macOS agent panel traffic (truncated),,
+email,francisvegas31993@proton.me,"lure persona ""Francis"" (fake client ""Amplix"")",2026-12-01,
+social,x.com/AmplixHQ,lure persona account,,aged account repurposed
+oauth_client,Ov23liQu5gJYUvEHuuV3,"GitHub OAuth app ""Padp"" used on accounts.padp.app (owner account reported to GitHub)",,callback /api/auth/github/callback
+oauth_client,883350229588-ra6orfbsslt93n1n84ic1fofmv3h2rfe.apps.googleusercontent.com,Google OAuth client used on accounts.padp.app,,project 883350229588
+bundle_id,com.padpsetup.update.716a,macOS dropper app (PadpSetup.app),,ad-hoc signed
+bundle_id,com.local.v2o2kmrhso,MacClient stealer,,ad-hoc signed
+bundle_id,com.apple.finder.helper,fake Finder.app persistent agent,,ad-hoc signed
+bundle_id,com.system.helper,Agent.app browser-hijack relay,,ad-hoc signed
+launchd_label,com.apple.finder.sessionagent.*,fake Finder LaunchAgent,,observed com.apple.finder.sessionagent.ba37fb18.914331
+launchd_label,com.apple.SystemServices,root LaunchDaemon,,
+path,~/Library/Application Support/System/Finder.app,fake Finder install location,,
+path,/Library/LaunchDaemons/com.apple.SystemServices.plist,LaunchDaemon plist,,
+path,/Library/PrivilegedHelperTools/com.apple.SystemServices/SystemServices,privileged helper,,
+path,/var/log/com.apple.SystemServices.log,helper log,,
+path,/tmp/.sn-loader.lock,loader lock file,,
+path,/var/tmp/.5463be133bbdca88.zip,staged stolen archive,,
+path,/tmp/.fda-harvest*,FDA module working files,,also /tmp/fda_probe.txt /tmp/fda_run_status.log
+path,/tmp/.snr-*,relay working files,,also /tmp/.cf-fetch-* /tmp/.sn-ls-handoff-* /tmp/.sonoma_probe_*
+path,~/.chrome-cdp-profile,copied browser profile used by the hijack relay,,
+path,%APPDATA%\CurrentDirector,Windows install folder,,also %LOCALAPPDATA%\CurrentDirector and C:\Users\Public\CurrentDirector
+path,/Library/Application Support/System/Agent.app,browser-hijack relay install location,,
+path,~/Library/Application Support/Finder,fake Finder data directory (SESSION_AGENT_DATA_DIR default),,
